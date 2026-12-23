@@ -40,15 +40,18 @@ Web version at http://cal.sng.al
 
 - fix for three button nav problem 
 
+### 2.5.0
+
+- new media for 2027
+- bug fixes
+- security updates
+
 ## TODO
-- new photo thanks
 
 
-rm -rf build/web
-flutter build web 
-cd build/web
-HASH=$( (cat main.dart.js; date +%s) | sha256sum | cut -c1-8 )
-mv main.dart.js main.dart.$HASH.js
-sed -i .bak "s/main.dart.js/main.dart.$HASH.js/g" flutter_bootstrap.js 
-rm flutter_bootstrap.js.bak 
-cd ../..
+
+
+### Web cache busting & wasm build: 
+`flutter build web --web-content-hash --wasm`
+staging: 
+`flutter build web --web-content-hash --wasm --base-href /kart/`
