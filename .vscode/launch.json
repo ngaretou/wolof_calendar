@@ -25,6 +25,14 @@
       "type": "dart",
       "flutterMode": "debug"
       // "args": ["-v"]
+    },
+    {
+      "name": "Flutter debug WASM",
+      "program": "lib/main.dart",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "debug",
+      "args": ["--wasm"]
     }
   ]
 }

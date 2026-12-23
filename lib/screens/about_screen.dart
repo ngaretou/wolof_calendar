@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:wolof_calendar/l10n/app_localizations.dart';
@@ -67,6 +68,8 @@ class AboutScreen extends StatelessWidget {
             SizedBox(height: 20),
             htmlSection("assets/html/about.html"),
             const Divider(),
+            if (kIsWeb) Text('wasm: ${kIsWasm ? '✅' : '❎'}'),
+            if (kIsWeb) const Divider(),
             Text(
               'Remerciements',
               style: Theme.of(context).textTheme.titleLarge,

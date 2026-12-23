@@ -11,8 +11,11 @@ class PlayButton extends StatefulWidget {
   //child method called via this
   final ChildController childController;
 
-  const PlayButton(
-      {super.key, required this.file, required this.childController});
+  const PlayButton({
+    super.key,
+    required this.file,
+    required this.childController,
+  });
 
   @override
   // ignore: no_logic_in_create_state
@@ -40,11 +43,12 @@ class PlayButtonState extends State<PlayButton> with WidgetsBindingObserver {
   }
 
   Future _loadAudio() async {
-    // print('loading local audio ${widget.file.toString()}');
+    print('loading local audio ${widget.file.toString()}');
 
     try {
-      await _player.setAudioSource(AudioSource.uri(
-          Uri.parse("asset:///assets/audio/${widget.file}.mp3")));
+      await _player.setAudioSource(
+        AudioSource.uri(Uri.parse("asset:///assets/audio/${widget.file}.mp3")),
+      );
     } catch (e) {
       debugPrint('an error occurred loading audio: ${e.toString()}');
     }
@@ -98,10 +102,12 @@ class PlayButtonState extends State<PlayButton> with WidgetsBindingObserver {
     // }
 
     // Listen to errors during playback.
-    _player.playbackEventStream.listen((event) {},
-        onError: (Object e, StackTrace stackTrace) {
-      debugPrint('A stream error occurred: $e');
-    });
+    _player.playbackEventStream.listen(
+      (event) {},
+      onError: (Object e, StackTrace stackTrace) {
+        debugPrint('A stream error occurred: $e');
+      },
+    );
   }
 
   Future<void> gracefulStop() async {
@@ -127,7 +133,7 @@ class PlayButtonState extends State<PlayButton> with WidgetsBindingObserver {
 
   @override
   void dispose() {
-    // print('disposing play button for ${widget.file}');
+    print('disposing play button for ${widget.file}');
     WidgetsBinding.instance.removeObserver(this);
     _player.dispose();
     super.dispose();
@@ -158,18 +164,21 @@ class PlayButtonState extends State<PlayButton> with WidgetsBindingObserver {
 
         if (playing != true) {
           return IconButton.filled(
-              icon: const Icon(Icons.play_arrow),
-              onPressed: () {
-                _loadAudio();
-                _player.setVolume(1);
-                _player.play();
-              });
+            icon: const Icon(Icons.play_arrow),
+            onPressed: () {
+              _loadAudio();
+              _player.setVolume(1);
+              _player.play();
+            },
+          );
         } else if (processingState != ProcessingState.completed) {
           return IconButton.filled(
-              icon: const Icon(Icons.pause),
-              onPressed: () {
-                _player.pause();
-              });
+            icon: const Icon(Icons.pause),
+            onPressed: () {
+              // _player.pause();
+              _player.stop();
+            },
+          );
         } else {
           // print(_player.playing);
           return IconButton.filled(

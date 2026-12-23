@@ -16,8 +16,8 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "audio_session", path: "../.packages/audio_session-0.2.4"),
+        .package(name: "firebase_core", path: "../.packages/firebase_core"),
         .package(name: "firebase_analytics", path: "../.packages/firebase_analytics-12.5.0"),
-        .package(name: "firebase_core", path: "../.packages/firebase_core-4.14.0"),
         .package(name: "just_audio", path: "../.packages/just_audio-0.10.6"),
         .package(name: "package_info_plus", path: "../.packages/package_info_plus-10.2.1"),
         .package(name: "share_plus", path: "../.packages/share_plus-13.3.0"),
@@ -30,8 +30,8 @@ let package = Package(
             name: "FlutterGeneratedPluginSwiftPackage",
             dependencies: [
                 .product(name: "audio-session", package: "audio_session"),
-                .product(name: "firebase-analytics", package: "firebase_analytics"),
                 .product(name: "firebase-core", package: "firebase_core"),
+                .product(name: "firebase-analytics", package: "firebase_analytics"),
                 .product(name: "just-audio", package: "just_audio"),
                 .product(name: "package-info-plus", package: "package_info_plus"),
                 .product(name: "share-plus", package: "share_plus"),

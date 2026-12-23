@@ -340,22 +340,7 @@ class OverflowMenuContents extends StatelessWidget {
                     ],
                   ),
                 ),
-                RichText(
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                          fontStyle: FontStyle.italic,
-                        ),
-                        text: 'Kàddug Yàlla',
-                      ),
-                      TextSpan(
-                        style: Theme.of(context).textTheme.bodyLarge,
-                        text: ' copyright © 2025 La MBS.',
-                      ),
-                    ],
-                  ),
-                ),
+               
                 RichText(
                   text: TextSpan(
                     children: [
